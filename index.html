@@ -120,6 +120,8 @@ button {
     visibility: hidden;
     opacity: 0;
     transform: scale(.94);
+    will-change: opacity, transform;
+    contain: layout paint;
     transition: opacity .5s, transform .5s, visibility .5s;
 }
 .demo-modal.active {
@@ -164,7 +166,6 @@ button {
     justify-content: center;
     align-items: center;
     transition: .3s;
-    backdrop-filter: blur(10px);
 }
 .close-button:hover {
     background: #ff1744;
@@ -186,7 +187,7 @@ button {
     cursor: pointer;
     box-shadow: 0 0 15px #008cff;
     animation: ring 1.8s infinite;
-    backdrop-filter: blur(10px);
+    will-change: transform;
 }
 @keyframes ring {
     0%,100% { transform: rotate(0); }
