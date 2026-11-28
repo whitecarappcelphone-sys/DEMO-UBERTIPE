@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIKAR | Demo Interactiva</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --neon: #008cff;
+    --blue: #00aaff;
+    --dark: #020713;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--dark);
+    color: white;
+}
+
+/* VIDEO DE FONDO */
+
+#backgroundVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle, transparent 10%, rgba(0,0,0,.4) 100%),
+        linear-gradient(135deg, rgba(0,8,25,.25), rgba(0,0,0,.55));
+}
+
+/* BOTON PRINCIPAL */
+
+.main-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.demo-button {
+    position: relative;
+    padding: 22px 65px;
+    border: 2px solid #40caff;
+    border-radius: 15px;
+    color: white;
+    background: linear-gradient(135deg, #006eff, #00baff);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(.2) translateY(50px);
+    box-shadow:
+        0 0 15px #008cff,
+        0 0 35px #008cff,
+        0 0 70px rgba(0,140,255,.8),
+        inset 0 0 15px rgba(255,255,255,.3);
+    overflow: hidden;
+    transition: .4s;
+}
+
+.demo-button.visible {
+    animation: entrance 1.2s cubic-bezier(.17,.89,.32,1.49) forwards,
+               pulse 2s 1.2s infinite;
+}
+
+.demo-button::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 60%;
+    height: 300%;
+    background: rgba(255,255,255,.35);
+    transform: rotate(35deg);
+    transition: .7s;
+}
+
+.demo-button:hover::before {
+    left: 150%;
+}
+
+.demo-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #00aaff, 0 0 90px #008cff;
+}
+
+@keyframes entrance {
+    0% {
+        opacity: 0;
+        transform: scale(.2) translateY(50px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%,100% {
+        box-shadow: 0 0 15px #008cff, 0 0 40px #008cff;
+    }
+    50% {
+        box-shadow: 0 0 30px #00cfff, 0 0 90px #008cff;
+    }
+}
+
+/* MODAL PRINCIPAL */
+
+.demo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #050b16;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(.94);
+    transition: opacity .5s, transform .5s, visibility .5s;
+}
+
+.demo-modal.active {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.demo-modal iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+}
+
+/* BOTONES SUPERIORES */
+
+.close-button {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+    z-index: 20;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(0,0,0,.7);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .3s;
+    backdrop-filter: blur(10px);
+}
+
+.close-button:hover {
+    background: #ff1744;
+    transform: rotate(90deg);
+    box-shadow: 0 0 25px #ff1744;
+}
+
+/* CREDENCIALES */
+
+.credentials-button {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    z-index: 20;
+    padding: 13px 23px;
+    border: 1px solid #00baff;
+    border-radius: 30px;
+    background: rgba(0,25,65,.88);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #008cff;
+    animation: ring 1.8s infinite;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes ring {
+    0%,100% { transform: rotate(0); }
+    5% { transform: rotate(8deg); }
+    10% { transform: rotate(-8deg); }
+    15% { transform: rotate(7deg); }
+    20% { transform: rotate(-7deg); }
+    25% { transform: rotate(0); }
+    50% { box-shadow: 0 0 25px #00cfff; }
+}
+
+/* POPUP CREDENCIALES */
+
+.credentials-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.credentials-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.credentials-card {
+    position: relative;
+    width: 100%;
+    max-width: 490px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 30px;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#101e35,#050b17);
+    border: 1px solid rgba(0,174,255,.7);
+    box-shadow:
+        0 0 30px rgba(0,140,255,.35),
+        0 0 80px rgba(0,140,255,.15);
+    transform: translateY(60px) scale(.85);
+    transition: .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.credentials-overlay.active .credentials-card {
+    transform: translateY(0) scale(1);
+}
+
+.credentials-close {
+    position: absolute;
+    right: 17px;
+    top: 13px;
+    border: none;
+    color: white;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.credentials-card h2 {
+    text-align: center;
+    color: #35caff;
+    font-size: 25px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px #008cff;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.7;
+    color: #d8e9ff;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.copy-hint {
+    text-align: center;
+    color: #00caff;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.role-title {
+    color: #40caff;
+    font-size: 16px;
+    font-weight: 900;
+    margin: 20px 0 10px;
+    letter-spacing: 2px;
+}
+
+.credential-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,140,255,.10);
+    border: 1px solid rgba(0,140,255,.25);
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 9px;
+}
+
+.credential-label {
+    font-size: 13px;
+    color: #b9d8f5;
+}
+
+.copy-value {
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: rgba(0,140,255,.2);
+    border: 1px solid transparent;
+    transition: .2s;
+}
+
+.copy-value:hover {
+    border-color: #00caff;
+    background: rgba(0,140,255,.4);
+    box-shadow: 0 0 12px #008cff;
+}
+
+.copy-value:active {
+    transform: scale(.9);
+}
+
+.secure-note {
+    text-align: center;
+    font-size: 11px;
+    color: #819bb8;
+    margin-top: 20px;
+}
+
+/* NOTIFICACION COPIADO */
+
+.toast {
+    position: fixed;
+    bottom: 35px;
+    left: 50%;
+    z-index: 100;
+    transform: translate(-50%, 30px);
+    opacity: 0;
+    visibility: hidden;
+    background: #007dff;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    box-shadow: 0 0 25px #008cff;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.toast.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* MOVILES */
+
+@media(max-width:600px) {
+    .demo-button {
+        padding: 19px 30px;
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .credentials-button {
+        top: 15px;
+        left: 12px;
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+    .close-button {
+        right: 12px;
+        top: 12px;
+    }
+
+    .credentials-card {
+        padding: 35px 20px 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO DE FONDO -->
+
+<video id="backgroundVideo" autoplay muted loop playsinline>
+    <source src="https://i.imgur.com/tCtRlPa.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- BOTON CENTRAL -->
+
+<div class="main-container">
+    <button class="demo-button" id="demoButton" onclick="openDemo()">
+        PROBAR DEMO
+    </button>
+</div>
+
+<!-- MODAL DE LA PAGINA -->
+
+<div class="demo-modal" id="demoModal">
+
+    <iframe
+        src="about:blank"
+        data-src="https://cazcadena-cmd.github.io/BIKAR/"
+        id="demoFrame"
+        title="Demo BIKAR"
+        allow="fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <button class="credentials-button" onclick="openCredentials()">
+        ✨ CREDENCIALES
+    </button>
+
+    <button class="close-button" onclick="closeDemo()" aria-label="Cerrar demo">
+        ×
+    </button>
+
+</div>
+
+<!-- POPUP CREDENCIALES -->
+
+<div class="credentials-overlay" id="credentialsOverlay">
+
+    <div class="credentials-card">
+
+        <button class="credentials-close" onclick="closeCredentials()" aria-label="Cerrar credenciales">
+            ×
+        </button>
+
+        <h2>🔐 CREDENCIALES DEMO</h2>
+
+        <p class="intro">
+            Prueba nuestra <strong>"DEMO"</strong> y descubre todo lo que puede hacer para tu proyecto.
+            ¡Te encantará!
+        </p>
+
+        <p class="intro">
+            Te aconsejamos probarla en dos móviles: uno para conductor y otro para pasajero,
+            con las siguientes credenciales.
+        </p>
+
+        <p class="copy-hint">
+            👆 TOCA LOS DATOS PARA COPIARLOS
+        </p>
+
+        <!-- PASAJERO -->
+
+        <div class="role-title">🧑 PASAJERO</div>
+
+        <div class="credential-row">
+            <span class="credential-label">Documento:</span>
+            <span class="copy-value" onclick="copyText('160714')">
+                160714
+            </span>
+        </div>
+
+        <div class="credential-row">
+            <span class="credential-label">Contraseña:</span>
+            <span class="copy-value" onclick="copyText('123456')">
+                123456
+            </span>
+        </div>
+
+        <!-- CONDUCTOR -->
+
+        <div class="role-title">🚘 CONDUCTOR</div>
+
+        <div class="credential-row">
+            <span class="credential-label">Documento:</span>
+            <span class="copy-value" onclick="copyText('20567872')">
+                20567872
+            </span>
+        </div>
+
+        <div class="credential-row">
+            <span class="credential-label">Contraseña:</span>
+            <span class="copy-value" onclick="copyText('123456')">
+                123456
+            </span>
+        </div>
+
+        <p class="secure-note">
+            BIKAR · EXPERIENCIA DEMO INTERACTIVA
+        </p>
+
+    </div>
+</div>
+
+<!-- NOTIFICACION -->
+
+<div class="toast" id="toast">
+    ✓ ¡Copiado correctamente!
+</div>
+
+<script>
+
+/* APARICION DEL BOTON A LOS 3 SEGUNDOS */
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("demoButton").classList.add("visible");
+    }, 3000);
+});
+
+/* ABRIR DEMO */
+
+function openDemo() {
+
+    const modal = document.getElementById("demoModal");
+    const frame = document.getElementById("demoFrame");
+
+    modal.classList.add("active");
+
+    if (frame.src === "about:blank" || !frame.src) {
+        frame.src = frame.dataset.src;
+    }
+}
+
+/* CERRAR DEMO */
+
+function closeDemo() {
+
+    document.getElementById("demoModal").classList.remove("active");
+
+    closeCredentials();
+}
+
+/* ABRIR CREDENCIALES */
+
+function openCredentials() {
+    document.getElementById("credentialsOverlay").classList.add("active");
+}
+
+/* CERRAR CREDENCIALES */
+
+function closeCredentials() {
+    document.getElementById("credentialsOverlay").classList.remove("active");
+}
+
+/* COPIAR DATOS */
+
+async function copyText(value) {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+        } else {
+
+            const input = document.createElement("textarea");
+            input.value = value;
+            input.style.position = "fixed";
+            input.style.opacity = "0";
+
+            document.body.appendChild(input);
+            input.select();
+
+            const copied = document.execCommand("copy");
+            input.remove();
+
+            if (!copied) throw new Error("No se pudo copiar");
+        }
+
+        showToast("✓ ¡Copiado: " + value + "!");
+
+    } catch (error) {
+        showToast("No se pudo copiar. Inténtalo nuevamente.");
+    }
+}
+
+/* NOTIFICACION ANIMADA */
+
+let toastTimeout;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("active");
+
+    clearTimeout(toastTimeout);
+
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("active");
+    }, 2200);
+}
+
+/* CERRAR POPUP TOCANDO FUERA */
+
+document.getElementById("credentialsOverlay").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        closeCredentials();
+    }
+
+});
+
+/* ESC PARA CERRAR */
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeCredentials();
+        closeDemo();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
