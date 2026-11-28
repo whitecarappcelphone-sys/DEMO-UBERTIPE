@@ -129,17 +129,17 @@ button {
 }
 .demo-modal iframe {
     position: absolute;
-    top: -30px;
-    left: 0;
-    width: 100%;
-    height: calc(100% + 30px);
+    top: 0;
+    left: -5%;
+    width: 110%;
+    height: 100%;
     border: none;
     background: white;
 }
 /* CONTROLES INFERIORES (EN FILA, DERECHA) */
 .modal-controls {
     position: absolute;
-    bottom: 4px;
+    bottom: 18px;
     right: 16px;
     z-index: 20;
     display: flex;
@@ -350,7 +350,7 @@ button {
         letter-spacing: 2px;
     }
     .modal-controls {
-        bottom: 2px;
+        bottom: 14px;
         right: 12px;
         gap: 8px;
     }
@@ -377,7 +377,7 @@ button {
 <!-- BOTON CENTRAL -->
 <div class="main-container">
     <button class="demo-button" id="demoButton" onclick="openDemo()">
-        Probar demo
+        PROBAR DEMO
     </button>
 </div>
 <!-- MODAL DE LA PAGINA -->
@@ -392,7 +392,7 @@ button {
     </iframe>
     <div class="modal-controls">
         <button class="credentials-button" onclick="openCredentials()">
-            ✨ Credenciales
+            ✨ CREDENCIALES
         </button>
         <button class="close-button" onclick="closeDemo()" aria-label="Cerrar demo">
             ×
@@ -405,7 +405,7 @@ button {
         <button class="credentials-close" onclick="closeCredentials()" aria-label="Cerrar credenciales">
             ×
         </button>
-        <h2>🔐 Credenciales demo</h2>
+        <h2>🔐 CREDENCIALES DEMO</h2>
         <p class="intro">
             Prueba nuestra <strong>"DEMO"</strong> y descubre todo lo que puede hacer para tu proyecto.
             ¡Te encantará!
@@ -415,10 +415,10 @@ button {
             con las siguientes credenciales.
         </p>
         <p class="copy-hint">
-            👆 Toca los datos para copiarlos
+            👆 TOCA LOS DATOS PARA COPIARLOS
         </p>
         <!-- PASAJERO -->
-        <div class="role-title">🧑 Pasajero</div>
+        <div class="role-title">🧑 PASAJERO</div>
         <div class="credential-row">
             <span class="credential-label">Documento:</span>
             <span class="copy-value" onclick="copyText('160714')">
@@ -432,7 +432,7 @@ button {
             </span>
         </div>
         <!-- CONDUCTOR -->
-        <div class="role-title">🚘 Conductor</div>
+        <div class="role-title">🚘 CONDUCTOR</div>
         <div class="credential-row">
             <span class="credential-label">Documento:</span>
             <span class="copy-value" onclick="copyText('20567872')">
@@ -446,7 +446,7 @@ button {
             </span>
         </div>
         <p class="secure-note">
-            Bikar · Experiencia demo interactiva
+            BIKAR · EXPERIENCIA DEMO INTERACTIVA
         </p>
     </div>
 </div>
